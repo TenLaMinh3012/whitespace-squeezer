@@ -46,12 +46,14 @@ const arg = process.argv[2];
 if (arg) {
   process.stdout.write(squeeze(readFileSync(arg, "utf8")));
 } else {
-  mkdirSync("/output", { recursive: true });
-  for (const f of readdirSync("/input")) {
+  const inDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  mkdirSync(outDir, { recursive: true });
+  for (const f of readdirSync(inDir)) {
     if (f.endsWith(".in")) {
       writeFileSync(
-        "/output/" + f.replace(/\.in$/, ".out"),
-        squeeze(readFileSync("/input/" + f, "utf8")),
+        outDir + "/" + f.replace(/\.in$/, ".out"),
+        squeeze(readFileSync(inDir + "/" + f, "utf8")),
       );
     }
   }
